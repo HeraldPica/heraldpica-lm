@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "policy": "Verify every listed file's size and SHA-256 before local loading; external absolute paths are supplied by CLI, never embedded in source configs.",
+  "weights": [
+    {
+      "logical_id": "asset:weights/lm-punctuation-roberta-e3",
+      "task": "punctuation",
+      "source_model": "model:lm/punctuation/roberta-e3",
+      "labels": ["O", "COMMA", "PERIOD", "QUESTION", "COLON", "SEMICOLON", "ENUM"],
+      "local_only": true,
+      "trusted_source": "legacy local task-head release; internal use only",
+      "files": {
+        "model.safetensors": {
+          "size": 406753060,
+          "sha256": "5db2dd245046556a23796a03e59d95ebe1b5f96fb8d060b7461e71746fc9eb90"
+        },
+        "config.json": {
+          "size": 1238,
+          "sha256": "95e8a799da88639a3921536bd24ed546a55de0b96f965121b80d1bb82955b80b"
+        },
+        "label_config.json": {
+          "size": 434,
+          "sha256": "b9d3c3fca5159c8579b6593bedd62329a97b9ed32a780ed3a3a84bc0a61623e8"
+        },
+        "tokenizer.json": {
+          "size": 439216,
+          "sha256": "4451255aa97f3316ad0c7069db9fe1146d4fac352094970bb72af113bae76d64"
+        },
+        "tokenizer_config.json": {
+          "size": 393,
+          "sha256": "8353bccd00cd9ad3c58e4aa59de2aeb97dbbbc59c92ff58dd4ac41fc988fba59"
+        }
+      }
+    },
+    {
+      "logical_id": "asset:weights/lm-segmentation-roberta-full-e1",
+      "task": "segmentation",
+      "source_model": "model:lm/segmentation/roberta-full-e1",
+      "labels": ["O", "B"],
+      "local_only": true,
+      "trusted_source": "legacy local task-head release; internal use only",
+      "files": {
+        "model.safetensors": {
+          "size": 406737680,
+          "sha256": "f378079b68b2f3578174e08f6a81784f9f53b092f62f919e99002d167f5315ae"
+        },
+        "config.json": {
+          "size": 1036,
+          "sha256": "78a7f42b1bf8ee71bd559a1f6f10e932c6f3d9b205ecf692f73aa5204ed2c33c"
+        },
+        "label_config.json": {
+          "size": 151,
+          "sha256": "4f56ff61773b581403d563f390a83800e1dbf2dcda431ed2e5f450856f43a87e"
+        },
+        "tokenizer.json": {
+          "size": 439216,
+          "sha256": "4451255aa97f3316ad0c7069db9fe1146d4fac352094970bb72af113bae76d64"
+        },
+        "tokenizer_config.json": {
+          "size": 393,
+          "sha256": "8353bccd00cd9ad3c58e4aa59de2aeb97dbbbc59c92ff58dd4ac41fc988fba59"
+        }
+      }
+    }
+  ]
+}

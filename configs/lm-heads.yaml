@@ -1,0 +1,26 @@
+schema_version: heraldpica-lm-config-v1
+id: lm/heads
+status: verified-local-heads
+labels:
+  punctuation: [O, COMMA, PERIOD, QUESTION, COLON, SEMICOLON, ENUM]
+  segmentation: [O, B]
+windows:
+  target: 384
+  context: 63
+  sequence_chars: 510
+  split_by: work_id
+boundaries:
+  segmentation_is_derived_from_punctuation: true
+  enum_is_not_a_segment_break: true
+rule_baseline:
+  entry: scripts/rule_cli.py
+  requires_torch: false
+tiny_training:
+  entry: scripts/train_tiny.py
+  purpose: local small-batch contract smoke; not the production JuDou checkpoint
+real_inference:
+  entry: scripts/infer_token_classifier.py
+  verification: configs/weights.json
+  requires_torch: true
+  requires_ocr_vlm_or_service: false
+  lm_suggestion_never_overwrites_ocr_observation: true
